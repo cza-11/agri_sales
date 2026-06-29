@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}商品列表{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <h3>商品分类</h3>
+        <ul class="list-group">
+            <li class="list-group-item">
+                <a href="{% url 'product_list' %}" {% if not selected_category %}class="text-success"{% endif %}>全部商品</a>
+            </li>
+            {% for category in categories %}
+            <li class="list-group-item">
+                <a href="?category={{ category.id }}" {% if selected_category == category.id|stringformat:"i" %}class="text-success"{% endif %}>
+                    {{ category.name }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="col-md-9">
+        <h2>商品列表</h2>
+        <div class="row">
+            {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="card-img-top bg-light" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <span class="text-muted">暂无图片</span>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-success">¥{{ product.price }}</p>
+                        <p class="card-text text-muted">库存: {{ product.stock }}</p>
+                        <a href="{% url 'product_detail' product.pk %}" class="btn btn-primary">查看详情</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <p class="text-center text-muted">暂无商品</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
